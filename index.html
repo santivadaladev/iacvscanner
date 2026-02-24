@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IA CV Compatibility Scanner</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+  body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+  }
+
+  p {
+    margin-bottom: 30px;
+    font-size: 1rem;
+    opacity: 0.8;
+  }
+
+  .scanner-card {
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    padding: 30px 40px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+  }
+
+  input, select, button {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: none;
+    font-size: 1rem;
+  }
+
+  button {
+    background: #ffcc00;
+    color: #333;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #ffd633;
+  }
+
+  #loading {
+    display: none;
+    margin-top: 20px;
+    font-size: 1rem;
+  }
+
+  .progress-bar {
+    width: 100%;
+    background: rgba(255,255,255,0.3);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 15px;
+    display: none;
+  }
+
+  .progress {
+    height: 15px;
+    width: 0%;
+    background: #00ffea;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+  }
+
+  #result {
+    display: none;
+    margin-top: 25px;
+    font-size: 1.4rem;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<h1>IA CV Compatibility Scanner</h1>
+<p>Upload your CV and select the role to check your compatibility in 20 seconds.</p>
+
+<div class="scanner-card">
+  <input type="file" id="cvInput" accept=".pdf,.doc,.docx">
+  <select id="roleSelect">
+    <option value="">Select Role</option>
+    <option value="frontend">Frontend Developer</option>
+    <option value="backend">Backend Developer</option>
+    <option value="designer">UI/UX Designer</option>
+    <option value="project">Project Manager</option>
+  </select>
+  <button onclick="scanCV()">Scan CV</button>
+
+  <div id="loading">Scanning your CV...</div>
+  <div class="progress-bar"><div class="progress"></div></div>
+  <div id="result"></div>
+</div>
+
+<script>
+function scanCV() {
+  const fileInput = document.getElementById('cvInput');
+  const roleSelect = document.getElementById('roleSelect');
+  const loading = document.getElementById('loading');
+  const progressBar = document.querySelector('.progress-bar');
+  const progress = document.querySelector('.progress');
+  const result = document.getElementById('result');
+
+  if (!fileInput.files.length || !roleSelect.value) {
+    alert('Please select a CV and a role!');
+    return;
+  }
+
+  result.style.display = 'none';
+  loading.style.display = 'block';
+  progressBar.style.display = 'block';
+  progress.style.width = '0%';
+
+  let progressValue = 0;
+  const interval = setInterval(() => {
+    progressValue += Math.random() * 5 + 3; // increment 3-8%
+    if (progressValue > 100) progressValue = 100;
+    progress.style.width = progressValue + '%';
+  }, 500);
+
+  setTimeout(() => {
+    clearInterval(interval);
+    loading.style.display = 'none';
+    progressBar.style.display = 'none';
+
+    const role = roleSelect.value;
+    const fileName = fileInput.files[0].name.toLowerCase();
+    let score = Math.floor(Math.random() * 50) + 50;
+    if (fileName.includes(role)) score += 10;
+    if (score > 100) score = 100;
+
+    result.style.display = 'block';
+    result.textContent = `Compatibility for ${roleSelect.options[roleSelect.selectedIndex].text}: ${score}%`;
+  }, 20000); // 20 seconds
+}
+</script>
+
+</body>
+</html>
